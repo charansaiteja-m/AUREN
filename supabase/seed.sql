@@ -1,0 +1,51 @@
+begin;
+insert into public.hm_products values
+('knit','Rib-knit jumper','Women',1999,'A softly structured ribbed knit with a relaxed fit and a clean neckline.'),
+('trench','Long belted trench coat','Women',3999,'A long, fluid layer with a matching waist belt and a classic collar.'),
+('jeans','Wide-leg denim','Women',2499,'Relaxed wide-leg jeans in a deep denim wash, finished with classic five-pocket styling.'),
+('tee','Relaxed-fit cotton T-shirt','Men',799,'An everyday crew-neck T-shirt with dropped shoulders and a relaxed silhouette.')
+on conflict (id) do nothing;
+insert into public.hm_variants values
+('knit-0-XS','knit','Ivory','XS',3,'/photos/ivory-knit.jpg'),
+('knit-0-S','knit','Ivory','S',4,'/photos/ivory-knit.jpg'),
+('knit-0-M','knit','Ivory','M',1,'/photos/ivory-knit.jpg'),
+('knit-0-L','knit','Ivory','L',6,'/photos/ivory-knit.jpg'),
+('knit-0-XL','knit','Ivory','XL',7,'/photos/ivory-knit.jpg'),
+('knit-1-XS','knit','Charcoal','XS',3,'/photos/ivory-knit-alt.jpg'),
+('knit-1-S','knit','Charcoal','S',4,'/photos/ivory-knit-alt.jpg'),
+('knit-1-M','knit','Charcoal','M',5,'/photos/ivory-knit-alt.jpg'),
+('knit-1-L','knit','Charcoal','L',6,'/photos/ivory-knit-alt.jpg'),
+('knit-1-XL','knit','Charcoal','XL',7,'/photos/ivory-knit-alt.jpg'),
+('trench-0-XS','trench','Camel','XS',3,'/photos/trench.jpg'),
+('trench-0-S','trench','Camel','S',4,'/photos/trench.jpg'),
+('trench-0-M','trench','Camel','M',1,'/photos/trench.jpg'),
+('trench-0-L','trench','Camel','L',6,'/photos/trench.jpg'),
+('trench-0-XL','trench','Camel','XL',7,'/photos/trench.jpg'),
+('trench-1-XS','trench','Black','XS',3,'/photos/trench-alt.jpg'),
+('trench-1-S','trench','Black','S',4,'/photos/trench-alt.jpg'),
+('trench-1-M','trench','Black','M',5,'/photos/trench-alt.jpg'),
+('trench-1-L','trench','Black','L',6,'/photos/trench-alt.jpg'),
+('trench-1-XL','trench','Black','XL',7,'/photos/trench-alt.jpg'),
+('jeans-0-XS','jeans','Indigo','XS',3,'/photos/denim.jpg'),
+('jeans-0-S','jeans','Indigo','S',4,'/photos/denim.jpg'),
+('jeans-0-M','jeans','Indigo','M',1,'/photos/denim.jpg'),
+('jeans-0-L','jeans','Indigo','L',6,'/photos/denim.jpg'),
+('jeans-0-XL','jeans','Indigo','XL',7,'/photos/denim.jpg'),
+('jeans-1-XS','jeans','Ecru','XS',3,'/photos/denim-alt.jpg'),
+('jeans-1-S','jeans','Ecru','S',4,'/photos/denim-alt.jpg'),
+('jeans-1-M','jeans','Ecru','M',5,'/photos/denim-alt.jpg'),
+('jeans-1-L','jeans','Ecru','L',6,'/photos/denim-alt.jpg'),
+('jeans-1-XL','jeans','Ecru','XL',7,'/photos/denim-alt.jpg'),
+('tee-0-XS','tee','Black','XS',3,'/photos/tee.jpg'),
+('tee-0-S','tee','Black','S',4,'/photos/tee.jpg'),
+('tee-0-M','tee','Black','M',1,'/photos/tee.jpg'),
+('tee-0-L','tee','Black','L',6,'/photos/tee.jpg'),
+('tee-0-XL','tee','Black','XL',7,'/photos/tee.jpg'),
+('tee-1-XS','tee','White','XS',3,'/photos/tee-alt.jpg'),
+('tee-1-S','tee','White','S',4,'/photos/tee-alt.jpg'),
+('tee-1-M','tee','White','M',5,'/photos/tee-alt.jpg'),
+('tee-1-L','tee','White','L',6,'/photos/tee-alt.jpg'),
+('tee-1-XL','tee','White','XL',7,'/photos/tee-alt.jpg')
+on conflict (id) do nothing;
+update public.hm_products set product_type=case id when 'jeans' then 'Jeans' when 'knit' then 'Knitwear' when 'tee' then 'Tops' when 'trench' then 'Outerwear' end where product_type='Other' and id in ('jeans','knit','tee','trench');
+commit;

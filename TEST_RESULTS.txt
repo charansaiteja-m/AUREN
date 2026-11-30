@@ -1,0 +1,7 @@
+AUREN rebrand validation
+PASS: original H&M, Urban Loom and AUREN HTTP servers run concurrently at 4173, 4175 and 4176.
+PASS: AUREN homepage, account pages, SVG assets, configuration and script routes.
+PASS: friendly occupied-port error; no unrelated processes terminated.
+PASS: 273 original catalogue, SQL, connection and account files byte-identical.
+PASS: Node JavaScript syntax checks.
+Browser-level regression testing blocked by environment browser policy. Windows launcher and live authentication/checkout not tested. Existing Supabase data and schema unchanged.

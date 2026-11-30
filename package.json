@@ -1,0 +1,11 @@
+{
+  "name": "auren-storefront",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file=.env server.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
