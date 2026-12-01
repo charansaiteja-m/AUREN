@@ -35,3 +35,6 @@ AUREN uses port 4176; the previous H&M and Urban Loom editions remain at 4173 an
 
 ## Monogram-only branding
 Header, footer and account pages display the gold A symbol without the adjacent wordmark. AUREN remains in text labels and browser titles. Port 4176 and database settings are unchanged.
+
+## Email confirmation and login recovery
+Keep email confirmation enabled. In Supabase **Authentication → URL Configuration**, add `http://127.0.0.1:4176` and `http://localhost:4176` to Redirect URLs, retaining the other storefront URLs. If you use Codespaces, add its exact forwarded HTTPS origin as well. The app requests the current origin; the default confirmation template must use the Supabase confirmation link (`{{ .ConfirmationURL }}`). Do not point the link directly at the storefront without verification. Run AUREN before opening the newest email link. Confirmation now validates and stores the returned session, signs you in, and removes tokens from the address bar. Use the Sign in page to resend confirmation or request a password reset. Do not reuse an expired or previously consumed link. If a link opens a different storefront, correct the redirect allowlist and request a new link. If your email is already confirmed and password authentication still fails, use Forgot password. No accounts, orders, catalogue, or RLS policies are changed.
