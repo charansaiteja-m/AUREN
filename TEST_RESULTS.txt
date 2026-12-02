@@ -5,3 +5,5 @@ PASS: friendly occupied-port error; no unrelated processes terminated.
 PASS: 273 original catalogue, SQL, connection and account files byte-identical.
 PASS: Node JavaScript syntax checks.
 Browser-level regression testing blocked by environment browser policy. Windows launcher and live authentication/checkout not tested. Existing Supabase data and schema unchanged.
+
+Simple account flow revision: email confirmation/resend/recovery code removed; password login and Supabase session handling retained. Updated mock tests in tests/auth.test.mjs; execution not yet verified for this revision.

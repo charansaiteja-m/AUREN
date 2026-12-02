@@ -13,47 +13,10 @@ async function send(path,options={},token){
 }
 export async function login(email,password,profile){
  email=email.trim().toLowerCase();
- const value=await send(profile?'/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin):'/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify(profile?{email,password,data:profile}:{email,password})});
- if(value.access_token)save(value);return Boolean(value.access_token);
-}
-// Email confirmations and password recovery return credentials in a URL fragment.
-const noticeKey='auren-auth-notice';
-export function takeAuthNotice(){const value=sessionStorage.getItem(noticeKey)||'';sessionStorage.removeItem(noticeKey);return value;}
-export async function finishAuthRedirect(){
- const fragment=new URLSearchParams(location.hash.slice(1));
- const query=new URLSearchParams(location.search);
- const get=k=>fragment.get(k)||query.get(k);
- if(!['access_token','refresh_token','error','error_code','error_description','code','token_hash'].some(k=>get(k)))return null;
- // Remove credentials from the address before making any further requests.
- history.replaceState(null,'',location.pathname);
- try{
-  if(get('error')||get('error_code'))throw Error('The email link is invalid or expired. Request a new confirmation or password reset link.');
-  if(!fragment.get('access_token')||!fragment.get('refresh_token'))throw Error('This email link could not establish a session. Check the redirect URL and request a fresh link.');
-  const access_token=fragment.get('access_token'),refresh_token=fragment.get('refresh_token');
-  const user=await send('/auth/v1/user',{},access_token);
-  if(!user?.id)throw Error('The email link did not return a valid account.');
-  const expires_at=Number(fragment.get('expires_at'))||Math.floor(Date.now()/1000)+(Number(fragment.get('expires_in'))||3600);
-  if(fragment.get('type')==='recovery'){
-   // Recovery credentials are separate from the shopping session until password update succeeds.
-   sessionStorage.setItem('auren-recovery:'+config.url,JSON.stringify({access_token,refresh_token,expires_at,user}));
-   return 'recovery';
-  }
-  save({access_token,refresh_token,expires_at,user});
-  sessionStorage.setItem(noticeKey,'Email verified. You are signed in.');
-  return 'signed-in';
- }catch(e){sessionStorage.setItem(noticeKey,e.message);return 'error';}
-}
-export async function resendConfirmation(email){await send('/auth/v1/resend?redirect_to='+encodeURIComponent(location.origin),{method:'POST',body:JSON.stringify({type:'signup',email:email.trim().toLowerCase()})});}
-export async function requestPasswordReset(email){await send('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin),{method:'POST',body:JSON.stringify({email:email.trim().toLowerCase()})});}
-export function hasRecovery(){return Boolean(sessionStorage.getItem('auren-recovery:'+config.url));}
-export async function updateRecoveredPassword(password){
- const k='auren-recovery:'+config.url;
- const recovery=JSON.parse(sessionStorage.getItem(k)||'null');
- if(!recovery||recovery.expires_at*1000<=Date.now()){sessionStorage.removeItem(k);throw Error('Password reset session expired. Request a fresh reset link.');}
- const user=await send('/auth/v1/user',{method:'PUT',body:JSON.stringify({password})},recovery.access_token);
- sessionStorage.removeItem(k);
- // Password changes may revoke other sessions; use fresh password authentication.
- await login(user.email||recovery.user.email,password);
+ const value=await send(profile?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify(profile?{email,password,data:profile}:{email,password})});
+ if(!value?.access_token||!value?.refresh_token||!value?.user?.id)throw Error(profile?'Account could not be signed in. Contact the store administrator if the problem persists.':'Unable to sign in.');
+ save(value);
+ return true;
 }
 async function token(){
  if(!session)throw Error('Sign in to shop.');
